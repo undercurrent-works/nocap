@@ -824,8 +824,8 @@
 // with a built-in fallback list. Read-only JSON-RPC calls; nothing is signed or sent.
 (function() {
   const RPC_LIST_URL = "https://nodaldex.fyi/api/rpcs";
-  const FALLBACK = ["https://rpc.community.bdag-us.org","https://rpc.capedag.com","https://rms-bdag-rpc.de/api/rpc-live",
-    "https://rpc.dvdmining.com","https://rpc.cms-mining-pool.net","https://rpc.england.bdag-us.org","https://rpc.dagcore.net",
+  const FALLBACK = ["https://rpc.community.bdag-us.org","https://rpc.capedag.com",
+    "https://rpc.england.bdag-us.org",
     "https://rpc.escrowhubs.io","https://rpc.brazil.bdag-us.org","https://rpc.bdagexplorer.com"];
   const SAFE = /^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9\/_-]*)?$/i;
   const $ = id => document.getElementById(id);
