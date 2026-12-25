@@ -1,4 +1,4 @@
-# Used if the site moves to Cloudflare Pages (vercel.json does the same job on Vercel).
+# Security headers on Cloudflare Pages.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: frame-ancestors 'self'
