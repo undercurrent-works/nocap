@@ -43,7 +43,7 @@
       --bg: #F6F4FB; --surface: #FFFFFF; --surface-2: #EFEBF8;
       --text: #17132A; --text-muted: #5E5878; --border: #DCD6EB;
       --purple: #8A2FD6; --purple-dim: #C9A6EE;
-      --coral: #C9552E; --cyan: #0A7F9E;
+      --coral: #B0431F; --cyan: #076A84; --on-coral: #FFFFFF;
     }
   }
   @media (prefers-color-scheme: dark) {
@@ -99,7 +99,7 @@
   .beta-tag {
     flex-shrink: 0;
     background: var(--coral);
-    color: #2A1608;
+    color: var(--on-coral, #2A1608);
     font-size: 11px;
     font-weight: 700;
     padding: 3px 8px;
@@ -125,9 +125,6 @@
     color: var(--hs-pink); /* fallback if background-clip:text unsupported */
   }
   .nav-right { display: flex; align-items: center; gap: 18px; }
-  .nav-wallet { display: flex; align-items: center; gap: 8px; }
-  .nav-wallet .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); flex-shrink: 0; }
-  .nav-wallet .dot.off { background: var(--text-muted); box-shadow: none; }
   @media (max-width: 720px) {
     .nav-badge-hide-mobile { display: none; }
   }
@@ -253,7 +250,7 @@
   .stats {
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 56px 0;
+    padding: 56px 28px;
   }
   .stats-row {
     display: flex; flex-wrap: wrap; gap: 48px;
@@ -295,7 +292,7 @@
   }
   .timeline-fill {
     position: absolute; top: 0; left: 0; height: 100%;
-    background: var(--coral); border-radius: 2px; width: 20%;
+    background: var(--coral); border-radius: 2px; width: 50%;
   }
   .timeline-points { display: flex; justify-content: space-between; margin: 0 20px; }
   .tp { position: relative; width: 0; }
@@ -307,10 +304,14 @@
   .tp:nth-child(2) .dot { background: var(--purple); }
   .tp:nth-child(3) .dot { background: var(--cyan); }
   .tp-label { margin-top: 26px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-  .tp-sub { color: var(--text-muted); font-size: 13px; margin-top: 4px; max-width: 16ch; }
-  .tp:last-child .tp-label, .tp:last-child .tp-sub { text-align: right; }
-  .tp:not(:first-child):not(:last-child) .tp-label,
-  .tp:not(:first-child):not(:last-child) .tp-sub { text-align: center; }
+  .tp-sub { color: var(--text-muted); font-size: 13px; margin-top: 4px; width: 25ch; }
+  @media (min-width: 641px) {
+    .tp-label, .tp-sub { position: relative; }
+    .tp-label { width: max-content; }
+    .tp:first-child .tp-label, .tp:first-child .tp-sub { left: -7px; }
+    .tp:nth-child(2) .tp-label, .tp:nth-child(2) .tp-sub { left: 0; transform: translateX(-50%); text-align: center; }
+    .tp:last-child .tp-label, .tp:last-child .tp-sub { left: 7px; transform: translateX(-100%); text-align: right; }
+  }
   @media (max-width: 640px) {
     .timeline-track { display: none; }
     .timeline-points {
@@ -330,7 +331,7 @@
       margin-bottom: 0;
     }
     .tp-label, .tp-sub { text-align: left !important; }
-    .tp-sub { max-width: 28ch; }
+    .tp-sub { width: auto; max-width: 32ch; }
   }
 
   /* ---------- Contracts ---------- */
@@ -397,6 +398,7 @@
   footer .links a { margin-right: 20px; }
   footer .links a:last-child { margin-right: 0; }
   .footer-cols { display: flex; flex-direction: column; gap: 22px; }
+  .footer-cols .links { flex-wrap: wrap; }
   .footer-label { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
 
   .reveal-slash {
@@ -409,156 +411,21 @@
   }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   /* ---------- Trade widget ---------- */
-  .trade-banner {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    background: rgba(242,132,92,0.08); border: 1px solid rgba(242,132,92,0.3);
-    border-radius: 8px; padding: 12px 16px; margin-bottom: 24px;
-    font-size: 13px; color: var(--text-muted); line-height: 1.5;
-  }
-  .beta-tag-inline {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700;
-    letter-spacing: 1.2px; color: var(--coral); border: 1px solid rgba(242,132,92,0.45);
-    border-radius: 4px; padding: 2px 7px; flex-shrink: 0;
-  }
-  .trade-toprow {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
-  }
-  .wallet-status-box {
-    display: flex; align-items: center; gap: 8px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--text-muted);
-  }
-  .wallet-status-box .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-  .wallet-status-box .dot.off { background: var(--text-muted); box-shadow: none; }
   .btn-sm { padding: 9px 16px; font-size: 13px; }
-
-  .trade-stats {
-    display: flex; flex-wrap: wrap; gap: 0;
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    margin-bottom: 24px;
-  }
-  .trade-stat {
-    flex: 1 1 140px; padding: 14px 18px; border-right: 1px solid var(--border);
-  }
-  .trade-stat:last-child { border-right: none; }
-  .trade-stat .label { font-size: 10.5px; letter-spacing: 1px; color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; }
-  .trade-stat .value { font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 500; margin-top: 5px; color: var(--text); }
-  .trade-stat .value.dim { color: var(--text-muted); font-size: 13px; }
-
-  .chart-panel-nocap { margin-bottom: 24px; }
-  .chart-top-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
-  .chart-top-row h3 { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; margin: 0; }
-  .chart-bars-nocap { display: flex; align-items: flex-end; gap: 6px; height: 110px; padding: 0 2px; }
-  .chart-bar-wrap-nocap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
-  .chart-bar-nocap { width: 100%; max-width: 30px; border-radius: 3px 3px 0 0; background: var(--purple); min-height: 3px; }
-  .chart-bar-wrap-nocap .bar-label-nocap { font-size: 9.5px; color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; margin-top: 6px; }
-  .empty-note { color: var(--text-muted); font-size: 13px; padding: 24px 0; text-align: center; width: 100%; }
-
-  .simple-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
-  .simple-tab {
-    background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
-    padding: 13px 10px; border-radius: 8px; font-family: 'Inter', sans-serif;
-    font-size: 14px; font-weight: 600; cursor: pointer; text-align: center;
-  }
-  .simple-tab.active#simpleBuyTab { border-color: var(--cyan); color: var(--cyan); background: rgba(79,203,232,0.1); }
-  .simple-tab.active#simpleSellTab { border-color: var(--coral); color: var(--coral); background: rgba(242,132,92,0.1); }
-  .simple-subhead { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 14px; }
-  .post-fallback { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; }
-  .post-fallback summary {
-    cursor: pointer; font-size: 13.5px; color: var(--cyan); font-weight: 500;
-    list-style: none;
-  }
-  .post-fallback summary::-webkit-details-marker { display: none; }
-  .post-fallback summary::before { content: "+ "; }
-  .post-fallback[open] summary::before { content: "\2212 "; }
-  .buy-btn-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .buy-btn-row .price-line { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
-  .buy-btn-row .price-line .amt { font-weight: 600; }
-
-
-  .dir-btn {
-    background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
-    padding: 11px 10px; border-radius: 7px; font-family: 'Inter', sans-serif;
-    font-size: 13px; font-weight: 600; cursor: pointer; text-align: center;
-  }
-  .dir-btn.active#tradeDirBuy { border-color: var(--cyan); color: var(--cyan); background: rgba(79,203,232,0.1); }
-  .dir-btn.active#tradeDirSell { border-color: var(--coral); color: var(--coral); background: rgba(242,132,92,0.1); }
-
-  .field-nocap { margin-bottom: 14px; }
-  .field-nocap label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
-  .field-nocap input {
-    width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-    padding: 11px 13px; border-radius: 7px; font-size: 13.5px;
-  }
-  .field-nocap input:focus { outline: none; border-color: var(--purple); }
-  .suggested-tag { font-size: 10px; color: var(--text-muted); font-weight: 400; }
-
-  .trade-status-msg { font-size: 13px; color: var(--text-muted); margin-top: 12px; min-height: 18px; }
-  .trade-status-msg.error { color: var(--coral); }
-  .trade-status-msg.success { color: var(--cyan); }
-
-  .offer-list-nocap { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
-  .offer-card-nocap {
-    border: 1px solid var(--border); border-left: 3px solid var(--text-muted);
-    border-radius: 8px; padding: 14px 16px; background: var(--surface-2);
-  }
-  .offer-card-nocap.buy { border-left-color: var(--cyan); }
-  .offer-card-nocap.sell { border-left-color: var(--coral); }
-  .offer-card-nocap .top-row-nocap { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11px; color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; }
-  .offer-card-nocap .trade-line { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
-  .offer-card-nocap .trade-line .g { color: var(--coral); }
-  .offer-card-nocap .trade-line .r { color: var(--cyan); }
-  .offer-card-nocap .meta-line { font-size: 11.5px; color: var(--text-muted); }
-  .offer-card-nocap .actions-row { margin-top: 10px; display: flex; gap: 8px; }
-
-  /* ---------- ToS gate modal ---------- */
-  .tos-gate-overlay {
-    position: fixed; inset: 0; z-index: 200; background: color-mix(in srgb, var(--bg) 93%, transparent);
-    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
-  }
-  .tos-gate-panel {
-    max-width: 560px; width: 100%; max-height: 85vh; display: flex; flex-direction: column;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8);
-  }
-  .tos-gate-header { padding: 22px 24px 14px; }
-  .tos-gate-header h2 { margin: 0 0 6px; font-size: 19px; }
-  .tos-gate-header p { margin: 0; font-size: 13px; color: var(--text-muted); }
-  .tos-gate-body {
-    flex: 1; overflow-y: auto; padding: 16px 24px; font-size: 12.5px; line-height: 1.6;
-    color: var(--text-muted); white-space: pre-wrap; border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border); font-family: 'Inter', sans-serif;
-  }
-  .tos-gate-footer { padding: 18px 24px 22px; display: flex; flex-direction: column; gap: 12px; }
-  .tos-gate-footer label { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; cursor: pointer; color: var(--text); }
-  .tos-gate-footer input[type=checkbox] { margin-top: 2px; }
-  .tos-gate-buttons { display: flex; gap: 10px; margin-top: 6px; }
-  .tos-gate-buttons button { flex: 1; padding: 11px 16px; border-radius: 8px; font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: 'Inter', sans-serif; border: none; }
-  #tosCancelBtn { border: 1px solid var(--border) !important; background: transparent; color: var(--text-muted); }
-  #tosAgreeBtn { flex-grow: 2; background: var(--purple); color: #fff; }
-  #tosAgreeBtn:disabled { background: var(--surface-2); color: var(--text-muted); cursor: default; }
-
+  .trade-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 780px) { .trade-cards { grid-template-columns: 1fr; } }
+  .trade-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+  .trade-card h3 { font-size: 20px; }
+  .trade-card p { color: var(--text-muted); font-size: 15px; margin: 10px 0 22px; }
+  .trade-card-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+  .trade-small { color: var(--text-muted); font-size: 13px; margin-top: 22px; max-width: 78ch; }
+  .vest-now { color: var(--text-muted); font-size: 14px; margin-top: 34px; }
+  .vest-now b { color: var(--text); }
+  /* Links inside sentences are underlined, so they don't rely on colour alone. */
+  p a:not(.btn), .top-banner-inner a { text-decoration: underline; text-underline-offset: 2px; }
 </style>
 </head>
 <body>
-
-<div id="tosGateOverlay" class="tos-gate-overlay">
-  <div class="tos-gate-panel">
-    <div class="tos-gate-header">
-      <h2>Before you connect a wallet</h2>
-      <p>Please read and accept the terms below. This only needs to happen once.</p>
-    </div>
-    <div class="tos-gate-body" id="tosGateBodyText"></div>
-    <div class="tos-gate-footer">
-      <label><input type="checkbox" id="tosAgreeTerms"> I have read and agree to the Terms of Service above.</label>
-      <label><input type="checkbox" id="tosAgreeJurisdiction"> I certify that I am not located in, a resident of, or accessing this from the United States, United Kingdom, or a jurisdiction where use of this software would be unlawful.</label>
-      <div class="tos-gate-buttons">
-        <button id="tosCancelBtn" type="button">Cancel</button>
-        <button id="tosAgreeBtn" type="button" disabled>Agree &amp; Continue</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <div class="top-banner">
   <div class="wrap top-banner-inner">
@@ -586,10 +453,7 @@
     <button type="button" class="rpcbtn" id="rpcBadge" aria-haspopup="dialog" aria-controls="rpcDialog"><span class="rpcdot"></span>RPC status</button>
     <span class="badge nav-badge-hide-mobile">✓ Source verified</span>
     <a class="btn btn-ghost nav-badge-hide-mobile" href="#contracts">View contracts</a>
-    <div class="nav-wallet">
-      <span class="dot off" id="navStatusDot"></span>
-      <button class="btn btn-sm" id="navConnectBtn" type="button">Connect wallet</button>
-    </div>
+    <a class="btn btn-sm" href="#trade">Buy or sell</a>
   </div>
 </nav>
 
@@ -701,20 +565,21 @@
         <div class="tp">
           <div class="dot"></div>
           <div class="tp-label">Launch</div>
-          <div class="tp-sub">Contract deployed. 0% unlocked.</div>
+          <div class="tp-sub">19 Sep 2026. Contract deployed, 0% unlocked.</div>
         </div>
         <div class="tp">
           <div class="dot"></div>
           <div class="tp-label">3-month cliff</div>
-          <div class="tp-sub">~24.7% unlocks the instant the cliff lifts, nothing before.</div>
+          <div class="tp-sub">18 Dec 2026. About 24.7% unlocked that day, nothing before.</div>
         </div>
         <div class="tp">
           <div class="dot"></div>
           <div class="tp-label">12 months</div>
-          <div class="tp-sub">100% unlocked, linear from cliff to month 12.</div>
+          <div class="tp-sub">19 Sep 2027. 100% unlocked, in a straight line after the cliff.</div>
         </div>
       </div>
     </div>
+    <p class="vest-now" id="vestNow" hidden></p>
   </div>
 </section>
 
@@ -785,98 +650,21 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Buy or sell $NOCAP</h2>
-      <p>The easiest way to trade $NOCAP is a swap on <a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef</a>, using the NOCAP/BDAG pool. That's where the public liquidity lives.</p>
-      <p><a class="btn" href="https://reefdex.fyi" target="_blank" rel="noopener">Swap on Reef</a></p>
-      <p>For a big trade, or one at a fixed price you choose, use Handshake below. It's the same peer-to-peer escrow contract as <a href="https://handshakeotc.fyi" target="_blank" rel="noopener">handshakeotc.fyi</a>, just with $NOCAP pre-filled: post an offer at your price, or fill someone else's. The chart below only shows real Handshake fills, so it stays empty until those trades happen.</p>
+      <p>Two ways to trade it on chain 1404. This page never connects to your wallet: each button opens the app that does the trade, with $NOCAP already filled in.</p>
     </div>
-
-    <div class="trade-banner">
-      <span class="beta-tag-inline">BETA</span>
-      <span>Real BDAG, real escrow, unaudited contract. This holds assets in custody while an offer is open — read the <a href="#trade-audit">terms</a> before connecting a wallet.</span>
-    </div>
-
-    <div class="trade-toprow">
-      <div class="wallet-status-box">
-        <span class="dot off" id="tradeStatusDot"></span>
-        <span id="tradeStatusText">not connected</span>
+    <div class="trade-cards">
+      <div class="trade-card">
+        <h3>Swap on Reef</h3>
+        <p>The easiest way. You trade against the NOCAP/BDAG pool, where the public liquidity lives, at the price it pays right now.</p>
+        <div class="trade-card-btns"><a class="btn" href="https://reefdex.fyi/app/?from=bdag&amp;to=0x17AEE3EEDA0d12E3A6a9A6078d028B88F9C91752" target="_blank" rel="noopener">Swap on Reef</a></div>
       </div>
-      <button class="btn btn-ghost btn-sm" id="tradeConnectBtn">Connect wallet</button>
-    </div>
-
-    <div class="trade-stats">
-      <div class="trade-stat"><div class="label">last price</div><div class="value" id="tradeLastPrice">—</div></div>
-      <div class="trade-stat"><div class="label">open offers</div><div class="value" id="tradeOpenCount">—</div></div>
-      <div class="trade-stat"><div class="label">network</div><div class="value dim" id="tradeNetwork">—</div></div>
-    </div>
-
-    <div class="panel chart-panel-nocap">
-      <div class="chart-top-row">
-        <h3>Recent fills</h3>
-        <span class="mono" id="tradeVolTotal" style="font-size:12px; color:var(--text-muted);"></span>
-      </div>
-      <div class="chart-bars-nocap" id="tradeChartBars">
-        <div class="empty-note">Connect your wallet to check trade history.</div>
+      <div class="trade-card">
+        <h3>Name your price on Handshake</h3>
+        <p>Better for a big trade. Post an offer at a fixed price and anyone can take it. Your side stays in your own wallet until both sides settle in one transaction.</p>
+        <div class="trade-card-btns"><a class="btn btn-ghost" href="https://handshakeotc.fyi/desk/#new&amp;t=0x17AEE3EEDA0d12E3A6a9A6078d028B88F9C91752&amp;g=bdag" target="_blank" rel="noopener">Offer to buy</a><a class="btn btn-ghost" href="https://handshakeotc.fyi/desk/#new&amp;t=0x17AEE3EEDA0d12E3A6a9A6078d028B88F9C91752&amp;g=token" target="_blank" rel="noopener">Offer to sell</a></div>
       </div>
     </div>
-
-    <div class="panel">
-      <div class="simple-tabs">
-        <button class="simple-tab active" id="simpleBuyTab" type="button">Buy $NOCAP</button>
-        <button class="simple-tab" id="simpleSellTab" type="button">Sell $NOCAP</button>
-      </div>
-
-      <div id="simpleBuyPanel">
-        <h4 class="simple-subhead">Available to buy right now</h4>
-        <div class="offer-list-nocap" id="buyOffersList">
-          <div class="empty-note">Connect your wallet to check what's available.</div>
-        </div>
-        <details class="post-fallback">
-          <summary>Nothing matches what you want? Post your own buy offer</summary>
-          <div class="field-nocap" style="margin-top:16px;">
-            <label>BDAG you give</label>
-            <input type="text" id="tradeGiveInput" value="1" class="mono">
-          </div>
-          <div class="field-nocap">
-            <label>$NOCAP you want <span class="suggested-tag">suggested ratio</span></label>
-            <input type="text" id="tradeGetInput" value="100" class="mono">
-          </div>
-          <div class="field-nocap">
-            <label>Restrict to one address (optional)</label>
-            <input type="text" id="tradeTakerInput" placeholder="0x... — leave blank to allow anyone" class="mono">
-          </div>
-          <button class="btn btn-full" id="tradeCreateBtn" data-dir="buy">Post buy offer</button>
-          <div class="trade-status-msg" id="tradeCreateStatus"></div>
-        </details>
-      </div>
-
-      <div id="simpleSellPanel" style="display:none;">
-        <h4 class="simple-subhead">Buyers waiting right now</h4>
-        <div class="offer-list-nocap" id="sellOffersList">
-          <div class="empty-note">Connect your wallet to check what's available.</div>
-        </div>
-        <details class="post-fallback">
-          <summary>No buyer at your price? Post your own sell offer</summary>
-          <div class="field-nocap" style="margin-top:16px;">
-            <label>$NOCAP you give</label>
-            <input type="text" id="tradeGiveInputSell" value="100" class="mono">
-          </div>
-          <div class="field-nocap">
-            <label>BDAG you want <span class="suggested-tag">suggested ratio</span></label>
-            <input type="text" id="tradeGetInputSell" value="1" class="mono">
-          </div>
-          <div class="field-nocap">
-            <label>Restrict to one address (optional)</label>
-            <input type="text" id="tradeTakerInputSell" placeholder="0x... — leave blank to allow anyone" class="mono">
-          </div>
-          <button class="btn btn-full" id="tradeCreateBtnSell" data-dir="sell">Post sell offer</button>
-          <div class="trade-status-msg" id="tradeCreateStatusSell"></div>
-        </details>
-      </div>
-    </div>
-
-    <div id="trade-audit" class="audit-answer" style="margin-top:32px;"><p style="font-size:13px;">
-      <strong>Custody note:</strong> when you buy, sell, or post an offer, the asset changing hands is locked into Handshake's contract itself until it's filled or cancelled for a full refund. Neither this page nor its operators can access, move, or freeze assets inside an open offer — only the contract's own code releases them. It is still custody, held by code, for as long as an offer sits open. The contract has not had a third-party security audit — see <a href="#audit-note">our audit note</a> above. Not offered to persons in the United States or United Kingdom.
-    </p></div>
+    <p class="trade-small">Neither app has had an independent security audit, so only trade what you can afford to lose. Not offered to persons in the United States or United Kingdom. Did you post an offer from this page before December 2026? You can still cancel it on Handshake's <a href="https://handshakeotc.fyi/v3/" target="_blank" rel="noopener">older offers page</a>.</p>
   </div>
 </section>
 
@@ -924,7 +712,7 @@
     <div class="audit-answer">
       <p>The token and vesting contracts are <strong>source-verified</strong> on the block explorer — that confirms the deployed bytecode matches the published Solidity exactly. It's a transparency check: it proves the code shown is the code running, so you can read it yourself instead of trusting a description of it.</p>
       <p>What it is not: a professional third-party security audit. We ran the contracts through Auditrace, an automated static-analysis tool — it flags known patterns, but it can't compile, execute, or guarantee full coverage. No Critical or High findings came back; the remaining Medium ones are noted and explained in the code comments themselves.</p>
-      <p>The NOCAP LP lock was also covered by an <a href="https://benjiprojects1404-services.pages.dev/security-review/" target="_blank" rel="noopener">AI-assisted security review</a> of the BlockDAG contracts we've built (Reef, Nodal, Handshake, COOKED and this lock). Its functions and settings match the published source, and on 2 October it held 99.99% of the NOCAP/BDAG pool's LP tokens, locked until 25 March 2027. That review is <strong>AI-assisted, not an independent audit</strong>, and it didn't cover the NOCAP token contract itself.</p>
+      <p>The NOCAP LP lock was also covered by an <a href="https://undercurrent-works.pages.dev/security-review/" target="_blank" rel="noopener">AI-assisted security review</a> of the BlockDAG contracts we've built (Reef, Nodal, Handshake, COOKED and this lock). Its functions and settings match the published source, and on 2 October it held 99.99% of the NOCAP/BDAG pool's LP tokens, locked until 25 March 2027. That review is <strong>AI-assisted, not an independent audit</strong>, and it didn't cover the NOCAP token contract itself.</p>
       <p>$NOCAP is experimental software on an early-stage chain (BlockDAG, chain 1404). Treat any amount you put in as money you could lose entirely — only ever risk what you're fully comfortable losing.</p>
     </div>
   </div>
@@ -985,9 +773,10 @@
           <a href="https://reefdex.fyi" target="_blank" rel="noopener">Reef</a>
           <a href="https://nodaldex.fyi" target="_blank" rel="noopener">Nodal</a>
           <a href="https://handshakeotc.fyi" target="_blank" rel="noopener">Handshake</a>
+          <a href="https://cookedmeme.fyi" target="_blank" rel="noopener">The Kitchen</a>
         </div>
         <p class="footer-label" style="margin-top:16px;">Found a security issue?</p>
-        <p class="disclaimer">Email <a href="mailto:hello@chordotc.com">hello@chordotc.com</a> privately before posting it anywhere public.</p>
+        <p class="disclaimer">Email <a href="mailto:hello@reefdex.fyi">hello@reefdex.fyi</a> privately before posting it anywhere public.</p>
       </div>
     </div>
   </div>
@@ -1029,456 +818,12 @@
   });
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.1/ethers.umd.min.js"></script>
-<script>
-(function() {
-  // ---------------------------------------------------------------------
-  // $NOCAP trading widget — talks to the existing, already-deployed
-  // Handshake escrow contract on chain 1404. No new contract, no new audit
-  // surface. This is a second front-end for infrastructure that already
-  // works, scoped to one token.
-  // ---------------------------------------------------------------------
-  const CONTRACT_ADDRESS = "0xD907701A2D96f7D0E7596b02737C9F36446cf5CA";
-  const NOCAP_TOKEN_ADDRESS = "0x17AEE3EEDA0d12E3A6a9A6078d028B88F9C91752";
-  const CHAIN_ID_DEC = 1404;
-  const CHAIN_ID_HEX = "0x57c";
-  const NETWORK_NAME = "BlockDAG (Chain 1404)";
-  // Built-in list, used for the wallet's "add network" prompt and as the RPC status
-  // fallback. Same list as Handshake (last reviewed 1 Oct 2026; rpc.blockdag.engineering, now offline, replaced by the community gateway 11 Nov 2026). Never rpc.bdagscan.com
-  // (diverged fork, same chain ID) or rpc.welshdag.trade (unvetted).
-  const RPC_URLS = [
-    "https://rpc.community.bdag-us.org",
-    "https://rpc.capedag.com",
-    "https://rms-bdag-rpc.de/api/rpc-live",
-    "https://rpc.dvdmining.com",
-    "https://rpc.cms-mining-pool.net",
-    "https://rpc.england.bdag-us.org",
-    "https://rpc.dagcore.net",
-    "https://rpc.escrowhubs.io",
-    "https://rpc.brazil.bdag-us.org",
-    "https://rpc.bdagexplorer.com",
-  ];
-  const NATIVE_SYMBOL = "BDAG";
-
-  const CONTRACT_ABI = [
-    "function createOfferGivingNative(address token, uint256 amountToken, address taker) payable returns (uint256)",
-    "function createOfferGivingToken(address token, uint256 amountToken, uint256 amountNative, address taker) returns (uint256)",
-    "function fillOfferGivingToken(uint256 id)",
-    "function fillOfferGivingNative(uint256 id) payable",
-    "function cancelOffer(uint256 id)",
-    "function totalOffers() view returns (uint256)",
-    "function feeBps() view returns (uint16)",
-    "function getOffer(uint256 id) view returns (address maker, address taker, address token, uint256 amountNative, uint256 amountToken, bool makerGivesNative, uint8 status, uint64 createdAt, uint16 feeBpsAtCreation)",
-    "event OfferCreated(uint256 indexed id, address indexed maker, address indexed taker, address token, uint256 amountNative, uint256 amountToken, bool makerGivesNative)",
-    "event OfferFilled(uint256 indexed id, address indexed taker, uint256 feePaid)",
-    "event OfferCancelled(uint256 indexed id)"
-  ];
-  const ERC20_ABI = [
-    "function approve(address spender, uint256 amount) returns (bool)",
-    "function allowance(address owner, address spender) view returns (uint256)",
-    "function balanceOf(address owner) view returns (uint256)",
-    "function decimals() view returns (uint8)",
-    "function symbol() view returns (string)"
-  ];
-  const STATUS_LABEL = ["None", "Open", "Filled", "Cancelled"];
-
-  let provider, signer, userAddress, contract, tokenDecimals = 18;
-  let direction = "buy"; // buy = give BDAG, want NOCAP | sell = give NOCAP, want BDAG
-
-  function friendlyError(err) {
-    const raw = err?.reason || err?.shortMessage || err?.message || String(err);
-    if (raw.includes("user rejected")) return "You rejected the transaction.";
-    if (raw.includes("insufficient funds")) return "Insufficient funds for this transaction.";
-    if (raw.includes("not open")) return "This offer is no longer open.";
-    if (raw.includes("not your offer")) return "You are not the counterparty for this offer.";
-    if (raw.includes("wrong BDAG amount")) return "Sent BDAG amount doesn't match the offer.";
-    if (raw.includes("could not coalesce error") || raw.includes("missing response")) {
-      return "The chain 1404 RPC gave back a response ethers couldn't parse — this happens with this chain's non-standard nodes. Try again in a moment.";
-    }
-    if (raw.includes("missing revert data") || err?.code === "CALL_EXCEPTION") {
-      return "The contract rejected this transaction — check your balance/allowance and the offer's parameters.";
-    }
-    return raw.length > 140 ? raw.slice(0, 140) + "…" : raw;
-  }
-
-  // ---- ToS gate (identical terms to the main Handshake app, for consistency) ----
-  const TOS_STORAGE_KEY = "handshake_tos_agreed_v1";
-  const HANDSHAKE_TOS_TEXT = `
-1. Experimental software, provided AS IS. This interface talks to Handshake, an early-stage, unaudited smart contract on BlockDAG (chain ID 1404). It is provided strictly "AS IS" and "AS AVAILABLE," with no warranty of any kind. You assume 100% of the risk of using it, including smart contract bugs, exploits, chain reorganizations or forks, network outages, and loss of funds.
-
-2. How custody actually works here. This is an escrow contract: when you create an offer, the asset you're giving is locked into the smart contract itself — automatically, by its immutable code — until the offer is filled by a counterparty or you cancel it for a full refund. The operators of this interface never gain the ability to access, move, freeze, or redirect assets inside an open offer; only the contract's own code can release them, to either the maker (on cancel) or the taker (on fill). This is meaningfully different from a custodial service where a person or company controls your funds — but it is still custody, held by code rather than by us, for as long as an offer sits open.
-
-3. No investment, financial, or legal advice. Nothing on this site is investment, financial, tax, or legal advice.
-
-4. Fees. A protocol fee (currently 0.25%, capped at 3% by the contract) is taken from the native BDAG side of every filled trade.
-
-5. Jurisdiction restrictions. This software is not offered to, and may not be used by, persons located in, resident in, or accessing it from any jurisdiction where such use would be unlawful, or from the United States or United Kingdom. By continuing, you certify that none of these restrictions apply to you.
-
-6. No warranty, limitation of liability. To the maximum extent permitted by law, the operators of this interface are not liable for any direct, indirect, incidental, special, or consequential damages arising from your use of this software, including loss of funds — even if advised of the possibility of such damages.
-
-7. Assumption of risk. This contract has not undergone a third-party security audit. You are solely responsible for verifying contract addresses, offer terms, and counterparty details before creating or filling any offer.
-
-8. Severability. If any provision of these terms is found unenforceable, the remaining provisions continue in full force.
-
-[Operator legal name, governing law / jurisdiction for disputes, and contact details to be added here before this is used for real.]
-`.trim();
-
-  function tosAgreed() {
-    try { return window.localStorage.getItem(TOS_STORAGE_KEY) === "1"; } catch { return false; }
-  }
-  function showTosGate() {
-    document.getElementById("tosGateBodyText").textContent = HANDSHAKE_TOS_TEXT;
-    document.getElementById("tosGateOverlay").style.display = "flex";
-  }
-  function hideTosGate() { document.getElementById("tosGateOverlay").style.display = "none"; }
-  function updateTosAgreeButton() {
-    const ok = document.getElementById("tosAgreeTerms").checked && document.getElementById("tosAgreeJurisdiction").checked;
-    document.getElementById("tosAgreeBtn").disabled = !ok;
-  }
-  document.getElementById("tosAgreeTerms").addEventListener("change", updateTosAgreeButton);
-  document.getElementById("tosAgreeJurisdiction").addEventListener("change", updateTosAgreeButton);
-  document.getElementById("tosCancelBtn").addEventListener("click", hideTosGate);
-  document.getElementById("tosAgreeBtn").addEventListener("click", () => {
-    try { window.localStorage.setItem(TOS_STORAGE_KEY, "1"); } catch {}
-    hideTosGate();
-    doConnectWallet();
-  });
-
-  async function ensureCorrectNetwork() {
-    const network = await provider.getNetwork();
-    if (Number(network.chainId) !== CHAIN_ID_DEC) {
-      try {
-        await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_ID_HEX }] });
-      } catch (switchError) {
-        if (switchError.code === 4902) {
-          await window.ethereum.request({
-            method: "wallet_addEthereumChain",
-            params: [{
-              chainId: CHAIN_ID_HEX, chainName: NETWORK_NAME,
-              nativeCurrency: { name: NATIVE_SYMBOL, symbol: NATIVE_SYMBOL, decimals: 18 },
-              rpcUrls: RPC_URLS,
-            }],
-          });
-        } else { throw switchError; }
-      }
-    }
-  }
-
-  async function doConnectWallet() {
-    if (!window.ethereum) { alert("No wallet found. Install MetaMask or a similar browser wallet."); return; }
-    try {
-      provider = new ethers.BrowserProvider(window.ethereum, undefined, { batchMaxCount: 1 });
-      await provider.send("eth_requestAccounts", []);
-      await ensureCorrectNetwork();
-      provider = new ethers.BrowserProvider(window.ethereum, undefined, { batchMaxCount: 1 });
-      signer = await provider.getSigner();
-      userAddress = await signer.getAddress();
-      contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
-
-      const tokenRead = new ethers.Contract(NOCAP_TOKEN_ADDRESS, ERC20_ABI, provider);
-      tokenDecimals = Number(await tokenRead.decimals().catch(() => 18));
-
-      document.getElementById("tradeConnectBtn").textContent = userAddress.slice(0,6) + "…" + userAddress.slice(-4);
-      document.getElementById("tradeStatusDot").classList.remove("off");
-      document.getElementById("tradeStatusText").textContent = "connected";
-      document.getElementById("tradeNetwork").textContent = NETWORK_NAME;
-      document.getElementById("tradeNetwork").classList.remove("dim");
-
-      document.getElementById("navConnectBtn").textContent = userAddress.slice(0,6) + "…" + userAddress.slice(-4);
-      document.getElementById("navStatusDot").classList.remove("off");
-
-      refreshTradeStats();
-      loadBuyOffersList();
-      loadNocapHistory();
-    } catch (err) {
-      console.error(err);
-    }
-  }
-
-  function handleConnectClick() {
-    if (!tosAgreed()) { showTosGate(); return; }
-    doConnectWallet();
-  }
-  document.getElementById("tradeConnectBtn").addEventListener("click", handleConnectClick);
-  document.getElementById("navConnectBtn").addEventListener("click", handleConnectClick);
-
-  // No dollar price is shown: the community chain's BDAG has no established outside market
-  // price, and CoinGecko's "blockdag" listing is BlockDAG Network's token, not this chain's.
-
-  async function refreshTradeStats() {
-    if (!contract) return;
-    try {
-      const total = await contract.totalOffers();
-      let openCount = 0;
-      const n = Number(total);
-      for (let id = n; id >= 1 && id > n - 200; id--) {
-        const o = await contract.getOffer(id);
-        if (o.token.toLowerCase() === NOCAP_TOKEN_ADDRESS.toLowerCase() && Number(o.status) === 1) openCount++;
-      }
-      document.getElementById("tradeOpenCount").textContent = openCount;
-    } catch (e) { /* fail quietly */ }
-  }
-
-  // ---- Buy/Sell tabs ----
-  const simpleBuyTab = document.getElementById("simpleBuyTab");
-  const simpleSellTab = document.getElementById("simpleSellTab");
-  const simpleBuyPanel = document.getElementById("simpleBuyPanel");
-  const simpleSellPanel = document.getElementById("simpleSellPanel");
-
-  simpleBuyTab.addEventListener("click", () => {
-    simpleBuyTab.classList.add("active"); simpleSellTab.classList.remove("active");
-    simpleBuyPanel.style.display = ""; simpleSellPanel.style.display = "none";
-    loadBuyOffersList();
-  });
-  simpleSellTab.addEventListener("click", () => {
-    simpleSellTab.classList.add("active"); simpleBuyTab.classList.remove("active");
-    simpleSellPanel.style.display = ""; simpleBuyPanel.style.display = "none";
-    loadSellOffersList();
-  });
-
-  function reloadOfferLists() { loadBuyOffersList(); loadSellOffersList(); }
-
-  // ---- Post-your-own fallback: Buy side (creates a BDAG-for-NOCAP offer) ----
-  document.getElementById("tradeCreateBtn").addEventListener("click", async () => {
-    const statusEl = document.getElementById("tradeCreateStatus");
-    statusEl.className = "trade-status-msg";
-    if (!contract) { statusEl.textContent = "Connect your wallet first."; return; }
-    const takerInput = document.getElementById("tradeTakerInput").value.trim();
-    const taker = takerInput || ethers.ZeroAddress;
-    if (takerInput && !ethers.isAddress(takerInput)) { statusEl.textContent = "Restricted address isn't valid."; statusEl.className = "trade-status-msg error"; return; }
-    const btn = document.getElementById("tradeCreateBtn");
-    try {
-      btn.disabled = true;
-      const amountNativeWei = ethers.parseEther(document.getElementById("tradeGiveInput").value.trim() || "0");
-      const amountTokenUnits = ethers.parseUnits(document.getElementById("tradeGetInput").value.trim() || "0", tokenDecimals);
-      statusEl.textContent = "Confirm the transaction in your wallet…";
-      const tx = await contract.createOfferGivingNative(NOCAP_TOKEN_ADDRESS, amountTokenUnits, taker, { value: amountNativeWei });
-      statusEl.textContent = "Creating offer…";
-      await tx.wait();
-      statusEl.textContent = "Buy offer posted."; statusEl.className = "trade-status-msg success";
-      document.getElementById("tradeTakerInput").value = "";
-      refreshTradeStats(); reloadOfferLists(); loadNocapHistory();
-    } catch (err) {
-      statusEl.textContent = friendlyError(err); statusEl.className = "trade-status-msg error";
-    } finally { btn.disabled = false; }
-  });
-
-  // ---- Post-your-own fallback: Sell side (creates a NOCAP-for-BDAG offer) ----
-  document.getElementById("tradeCreateBtnSell").addEventListener("click", async () => {
-    const statusEl = document.getElementById("tradeCreateStatusSell");
-    statusEl.className = "trade-status-msg";
-    if (!contract) { statusEl.textContent = "Connect your wallet first."; return; }
-    const takerInput = document.getElementById("tradeTakerInputSell").value.trim();
-    const taker = takerInput || ethers.ZeroAddress;
-    if (takerInput && !ethers.isAddress(takerInput)) { statusEl.textContent = "Restricted address isn't valid."; statusEl.className = "trade-status-msg error"; return; }
-    const btn = document.getElementById("tradeCreateBtnSell");
-    try {
-      btn.disabled = true;
-      const amountTokenUnits = ethers.parseUnits(document.getElementById("tradeGiveInputSell").value.trim() || "0", tokenDecimals);
-      const amountNativeWei = ethers.parseEther(document.getElementById("tradeGetInputSell").value.trim() || "0");
-      const token = new ethers.Contract(NOCAP_TOKEN_ADDRESS, ERC20_ABI, signer);
-      statusEl.textContent = "Approving token spend…";
-      const allowance = await token.allowance(userAddress, CONTRACT_ADDRESS);
-      if (allowance < amountTokenUnits) {
-        const approveTx = await token.approve(CONTRACT_ADDRESS, amountTokenUnits);
-        await approveTx.wait();
-      }
-      statusEl.textContent = "Confirm the offer transaction in your wallet…";
-      const tx = await contract.createOfferGivingToken(NOCAP_TOKEN_ADDRESS, amountTokenUnits, amountNativeWei, taker);
-      statusEl.textContent = "Creating offer…";
-      await tx.wait();
-      statusEl.textContent = "Sell offer posted."; statusEl.className = "trade-status-msg success";
-      document.getElementById("tradeTakerInputSell").value = "";
-      refreshTradeStats(); reloadOfferLists(); loadNocapHistory();
-    } catch (err) {
-      statusEl.textContent = friendlyError(err); statusEl.className = "trade-status-msg error";
-    } finally { btn.disabled = false; }
-  });
-
-  // ---- Buy list: open offers where the MAKER is selling NOCAP for BDAG.
-  // A visitor here just wants to give BDAG and receive NOCAP, so we show
-  // offers they can fill with one click via fillOfferGivingNative. ----
-  async function loadBuyOffersList() {
-    const listEl = document.getElementById("buyOffersList");
-    if (!contract) { listEl.innerHTML = '<div class="empty-note">Connect your wallet to check what\'s available.</div>'; return; }
-    listEl.innerHTML = '<div class="empty-note">Checking the chain for sellers…</div>';
-    try {
-      const total = Number(await contract.totalOffers());
-      const rows = [];
-      for (let id = total; id >= 1 && rows.length < 30; id--) {
-        const o = await contract.getOffer(id);
-        if (o.token.toLowerCase() !== NOCAP_TOKEN_ADDRESS.toLowerCase()) continue;
-        if (Number(o.status) !== 1) continue; // Open
-        if (o.makerGivesNative) continue; // this is a buy-side offer, not relevant here
-        rows.push({ id, o });
-      }
-      rows.sort((a, b) => {
-        const pa = parseFloat(ethers.formatEther(a.o.amountNative)) / parseFloat(ethers.formatUnits(a.o.amountToken, tokenDecimals));
-        const pb = parseFloat(ethers.formatEther(b.o.amountNative)) / parseFloat(ethers.formatUnits(b.o.amountToken, tokenDecimals));
-        return pa - pb; // cheapest NOCAP-per-BDAG first
-      });
-      listEl.innerHTML = rows.length
-        ? rows.map(r => renderSimpleOfferCard(r.id, r.o, "buy")).join("")
-        : '<div class="empty-note">No sellers yet — post the first buy offer below.</div>';
-      attachSimpleOfferActions();
-    } catch (err) {
-      listEl.innerHTML = `<div class="empty-note">Could not load offers: ${friendlyError(err)}</div>`;
-    }
-  }
-
-  // ---- Sell list: open offers where the MAKER is buying NOCAP with BDAG.
-  // A visitor here wants to give NOCAP and receive BDAG, filled via
-  // fillOfferGivingToken. ----
-  async function loadSellOffersList() {
-    const listEl = document.getElementById("sellOffersList");
-    if (!contract) { listEl.innerHTML = '<div class="empty-note">Connect your wallet to check what\'s available.</div>'; return; }
-    listEl.innerHTML = '<div class="empty-note">Checking the chain for buyers…</div>';
-    try {
-      const total = Number(await contract.totalOffers());
-      const rows = [];
-      for (let id = total; id >= 1 && rows.length < 30; id--) {
-        const o = await contract.getOffer(id);
-        if (o.token.toLowerCase() !== NOCAP_TOKEN_ADDRESS.toLowerCase()) continue;
-        if (Number(o.status) !== 1) continue; // Open
-        if (!o.makerGivesNative) continue; // this is a sell-side offer, not relevant here
-        rows.push({ id, o });
-      }
-      rows.sort((a, b) => {
-        const pa = parseFloat(ethers.formatEther(a.o.amountNative)) / parseFloat(ethers.formatUnits(a.o.amountToken, tokenDecimals));
-        const pb = parseFloat(ethers.formatEther(b.o.amountNative)) / parseFloat(ethers.formatUnits(b.o.amountToken, tokenDecimals));
-        return pb - pa; // highest BDAG-per-NOCAP (best price for a seller) first
-      });
-      listEl.innerHTML = rows.length
-        ? rows.map(r => renderSimpleOfferCard(r.id, r.o, "sell")).join("")
-        : '<div class="empty-note">No buyers yet — post the first sell offer below.</div>';
-      attachSimpleOfferActions();
-    } catch (err) {
-      listEl.innerHTML = `<div class="empty-note">Could not load offers: ${friendlyError(err)}</div>`;
-    }
-  }
-
-  function renderSimpleOfferCard(id, o, mode) {
-    const nativeAmt = ethers.formatEther(o.amountNative);
-    const tokenAmt = ethers.formatUnits(o.amountToken, tokenDecimals);
-    const isMaker = o.maker.toLowerCase() === (userAddress || "").toLowerCase();
-    const isRestricted = o.taker !== ethers.ZeroAddress;
-    const isMineToTake = isRestricted && o.taker.toLowerCase() === (userAddress || "").toLowerCase();
-    const canAct = !isMaker && (!isRestricted || isMineToTake);
-
-    const line = mode === "buy"
-      ? `<span class="r">${nativeAmt} BDAG</span> → <span class="g">${tokenAmt} NOCAP</span>`
-      : `<span class="g">${tokenAmt} NOCAP</span> → <span class="r">${nativeAmt} BDAG</span>`;
-
-    let actionBtn = "";
-    if (isMaker) {
-      actionBtn = `<button class="btn btn-sm" data-action="cancel" data-id="${id}" style="background:transparent;border:1px solid var(--coral);color:var(--coral);">Your offer — Cancel</button>`;
-    } else if (canAct) {
-      const fillFn = mode === "buy" ? "fillGivingNative" : "fillGivingToken";
-      const label = mode === "buy" ? "Buy this" : "Sell to this";
-      actionBtn = `<button class="btn btn-sm" data-action="${fillFn}" data-id="${id}">${label}</button>`;
-    } else {
-      actionBtn = `<span class="meta-line">restricted to another address</span>`;
-    }
-
-    return `
-      <div class="offer-card-nocap ${mode === 'buy' ? 'sell' : 'buy'}">
-        <div class="buy-btn-row">
-          <div class="price-line">${line}</div>
-          ${actionBtn}
-        </div>
-        <div class="meta-line" style="margin-top:6px;">#${id} · maker ${o.maker.slice(0,6)}…${o.maker.slice(-4)}</div>
-        <div class="trade-status-msg" id="nocapOfferStatus-${id}"></div>
-      </div>`;
-  }
-
-  function attachSimpleOfferActions() {
-    document.querySelectorAll("#buyOffersList [data-action], #sellOffersList [data-action]").forEach(btn => {
-      btn.addEventListener("click", () => handleOfferAction(btn));
-    });
-  }
-
-  async function handleOfferAction(btn) {
-    const id = btn.dataset.id;
-    const action = btn.dataset.action;
-    const statusEl = document.getElementById(`nocapOfferStatus-${id}`);
-    btn.disabled = true;
-    try {
-      if (action === "cancel") {
-        statusEl.textContent = "Cancelling…";
-        const tx = await contract.cancelOffer(id);
-        await tx.wait();
-      } else if (action === "fillGivingToken") {
-        const o = await contract.getOffer(id);
-        const token = new ethers.Contract(NOCAP_TOKEN_ADDRESS, ERC20_ABI, signer);
-        statusEl.textContent = "Approving token spend…";
-        const allowance = await token.allowance(userAddress, CONTRACT_ADDRESS);
-        if (allowance < o.amountToken) {
-          const approveTx = await token.approve(CONTRACT_ADDRESS, o.amountToken);
-          await approveTx.wait();
-        }
-        statusEl.textContent = "Filling offer…";
-        const tx = await contract.fillOfferGivingToken(id);
-        await tx.wait();
-      } else if (action === "fillGivingNative") {
-        const o = await contract.getOffer(id);
-        statusEl.textContent = "Sending BDAG…";
-        const tx = await contract.fillOfferGivingNative(id, { value: o.amountNative });
-        await tx.wait();
-      }
-      statusEl.textContent = "Done."; statusEl.className = "trade-status-msg success";
-      refreshTradeStats(); reloadOfferLists(); loadNocapHistory();
-    } catch (err) {
-      statusEl.textContent = friendlyError(err); statusEl.className = "trade-status-msg error"; btn.disabled = false;
-    }
-  }
-
-  // ---- Real trade history, $NOCAP only — stays empty until real fills exist ----
-  async function loadNocapHistory() {
-    const barsEl = document.getElementById("tradeChartBars");
-    const volEl = document.getElementById("tradeVolTotal");
-    const priceEl = document.getElementById("tradeLastPrice");
-    if (!contract) { barsEl.innerHTML = '<div class="empty-note">Connect your wallet to check trade history.</div>'; return; }
-    barsEl.innerHTML = '<div class="empty-note">Reading fill history from the chain…</div>';
-    try {
-      const total = Number(await contract.totalOffers());
-      const trades = [];
-      for (let id = total; id >= 1 && trades.length < 15; id--) {
-        const o = await contract.getOffer(id);
-        if (o.token.toLowerCase() !== NOCAP_TOKEN_ADDRESS.toLowerCase()) continue;
-        if (Number(o.status) !== 2) continue; // 2 = Filled
-        trades.unshift({ id, amountNative: o.amountNative, amountToken: o.amountToken });
-      }
-      if (trades.length === 0) {
-        barsEl.innerHTML = '<div class="empty-note">No trades yet — the chart fills in once real trades happen.</div>';
-        volEl.textContent = ""; priceEl.textContent = "no trades yet";
-        return;
-      }
-      const prices = trades.map(t => parseFloat(ethers.formatEther(t.amountNative)) / parseFloat(ethers.formatUnits(t.amountToken, tokenDecimals)));
-      const maxP = Math.max(...prices);
-      barsEl.innerHTML = trades.map((t, i) => `
-        <div class="chart-bar-wrap-nocap">
-          <div class="chart-bar-nocap" style="height:${Math.max((prices[i]/maxP)*100, 3)}%"></div>
-          <div class="bar-label-nocap">#${t.id}</div>
-        </div>`).join("");
-      const lastPrice = prices[prices.length - 1];
-      let priceStr = lastPrice.toFixed(8) + " BDAG";
-      priceEl.textContent = priceStr;
-      const totalVol = trades.reduce((s, t) => s + parseFloat(ethers.formatEther(t.amountNative)), 0);
-      volEl.textContent = totalVol.toFixed(4) + " BDAG across last " + trades.length + " fills";
-    } catch (err) {
-      barsEl.innerHTML = `<div class="empty-note">Could not load history: ${friendlyError(err)}</div>`;
-    }
-  }
-})();
-</script>
-
-
 <script>
 // ---- RPC status: checks each chain 1404 endpoint live from this browser ----
 // Same endpoint source as Handshake: the community node board via Nodal's /api/rpcs,
 // with a built-in fallback list. Read-only JSON-RPC calls; nothing is signed or sent.
 (function() {
-  const RPC_LIST_URL = "https://www.nodaldex.fyi/api/rpcs";
+  const RPC_LIST_URL = "https://nodaldex.fyi/api/rpcs";
   const FALLBACK = ["https://rpc.community.bdag-us.org","https://rpc.capedag.com","https://rms-bdag-rpc.de/api/rpc-live",
     "https://rpc.dvdmining.com","https://rpc.cms-mining-pool.net","https://rpc.england.bdag-us.org","https://rpc.dagcore.net",
     "https://rpc.escrowhubs.io","https://rpc.brazil.bdag-us.org","https://rpc.bdagexplorer.com"];
@@ -1574,6 +919,32 @@
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
   $("rpcCheckBtn").addEventListener("click", checkAll);
   checkAll();
+})();
+</script>
+<script>
+// Dev vesting today. The unlocked share comes from the contract's own dates; what has been withdrawn is read live
+// (released() on the vesting contract) and left out if no public node answers.
+(function () {
+  var START = 1789796005, CLIFF = 7776000, LENGTH = 31536000, TOTAL = 50000000;
+  var VEST = "0x432eA11c05cF8aa673c6E312c074584a2DA0E6f1", el = document.getElementById("vestNow");
+  var t = Date.now() / 1000 - START, share = t < CLIFF ? 0 : Math.min(1, t / LENGTH);
+  var n = function (v) { return Math.round(v).toLocaleString("en-US"); };
+  var line = "Today: <b>" + (share * 100).toFixed(1) + "%</b> of the dev allocation is unlocked (" + n(TOTAL * share) + " of " + n(TOTAL) + " $NOCAP).";
+  el.innerHTML = line; el.hidden = false;
+  // The bar shows how far along we are; the three points are evenly spaced, so each half is scaled on its own.
+  var fill = document.querySelector(".timeline-fill");
+  if (fill) fill.style.width = Math.max(0, Math.min(100, t < CLIFF ? t / CLIFF * 50 : 50 + (t - CLIFF) / (LENGTH - CLIFF) * 50)) + "%";
+  var nodes = ["https://rpc.community.bdag-us.org", "https://rpc.england.bdag-us.org", "https://rpc.escrowhubs.io", "https://rpc.bdagexplorer.com"];
+  (function next(i) {
+    if (i >= nodes.length) return;
+    fetch(nodes[i], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: VEST, data: "0x96132521" }, "latest"] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!/^0x[0-9a-f]{64}$/i.test(j.result || "")) throw 0;
+        var out = Number(BigInt(j.result) / 1000000000000000000n);
+        el.innerHTML = line + (out ? " Withdrawn so far: <b>" + n(out) + "</b>." : " <b>None of it has been withdrawn.</b>");
+      }).catch(function () { next(i + 1); });
+  })(0);
 })();
 </script>
 </body>
