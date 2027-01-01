@@ -10,13 +10,13 @@
 <meta property="og:url" content="https://nocapmeme.fyi/">
 <meta property="og:title" content="$NOCAP: No lies. No hype. No cap.">
 <meta property="og:description" content="A memecoin on BlockDAG that won't make you rich. No presale, no mint, 92% public liquidity, verified contract.">
-<meta property="og:image" content="https://nocapmeme.fyi/og-image.jpg">
+<meta property="og:image" content="https://nocapmeme.fyi/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://nocapmeme.fyi/og-image.jpg">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:image" content="https://nocapmeme.fyi/og-image.jpg?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -116,7 +116,7 @@
     padding: 28px 28px; max-width: 1100px; margin: 0 auto;
   }
   .brand { display: flex; align-items: center; gap: 12px; font-family: 'Lora', serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em; }
-  .brand svg { width: 36px; height: 36px; flex-shrink: 0; }
+  .brand img { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; }
   .wordmark {
     background: linear-gradient(100deg, var(--hs-pink) 0%, var(--hs-blue) 100%);
     -webkit-background-clip: text;
@@ -205,20 +205,14 @@
     .hero-grid { grid-template-columns: 1fr; gap: 12px; }
     .hero-mascot { width: 220px; margin: 0 auto; }
   }
-  .hero-mascot svg { width: 100%; height: auto; max-width: 320px; display: block; margin: 0 auto; }
+  .hero-mascot img { width: 100%; height: auto; max-width: 320px; display: block; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 3px var(--purple), 0 18px 50px rgba(20,8,40,.35); }
   .mascot-float { animation: float 4.5s ease-in-out infinite; transform-origin: center; }
-  .mascot-glint { animation: glint 5s ease-in-out infinite; }
   @keyframes float {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-10px) rotate(-1.5deg); }
   }
-  @keyframes glint {
-    0%, 40%, 100% { opacity: 0; transform: translateX(-30px); }
-    50% { opacity: 0.55; transform: translateX(30px); }
-  }
   @media (prefers-reduced-motion: reduce) {
     .mascot-float { animation: none; }
-    .mascot-glint { animation: none; opacity: 0; }
   }
   .hero h1 {
     font-size: clamp(34px, 5vw, 54px);
@@ -391,7 +385,7 @@
   footer { border-top: 1px solid var(--border); padding: 48px 0; }
   .footer-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
   .footer-brand { display: flex; align-items: center; gap: 10px; }
-  .footer-brand svg { width: 24px; height: 24px; }
+  .footer-brand img { width: 32px; height: 32px; border-radius: 50%; }
   .footer-brand span { font-family: 'Lora', serif; font-weight: 600; }
   footer .disclaimer { color: var(--text-muted); font-size: 13px; max-width: 46ch; }
   footer .links { display: flex; gap: 20px; font-size: 14px; }
@@ -401,15 +395,6 @@
   .footer-cols .links { flex-wrap: wrap; }
   .footer-label { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
 
-  .reveal-slash {
-    stroke-dasharray: 210;
-    stroke-dashoffset: 210;
-    animation: draw 0.9s 0.3s cubic-bezier(.4,0,.2,1) forwards;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal-slash { animation: none; stroke-dashoffset: 0; }
-  }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
   /* ---------- Trade widget ---------- */
   .btn-sm { padding: 9px 16px; font-size: 13px; }
   .trade-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -435,18 +420,7 @@
 </div>
 <nav class="top">
   <div class="brand">
-    <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="navIconGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#EC4899"/>
-          <stop offset="100%" stop-color="#3B82F6"/>
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="60" height="60" rx="16" fill="url(#navIconGrad)"/>
-      <path d="M14 38 C14 22 21 15 30 15 C39 15 46 22 46 38 C46 44 41 47 30 47 C19 47 14 44 14 38 Z" fill="#ffffff"/>
-      <circle cx="24" cy="30" r="3" fill="#3B2E63"/>
-      <circle cx="36" cy="30" r="3" fill="#3B2E63"/>
-    </svg>
+    <img src="/cat-small.webp" alt="" width="44" height="44">
     <span class="wordmark">$NOCAP</span>
   </div>
   <div class="nav-right">
@@ -460,36 +434,7 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-mascot">
-      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="$NOCAP mascot: a cat wearing sunglasses and a crossed-out cap">
-        <defs>
-          <clipPath id="lensClip">
-            <rect x="78" y="128" width="42" height="24" rx="9"/>
-            <rect x="120" y="128" width="42" height="24" rx="9"/>
-          </clipPath>
-          <linearGradient id="glintGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <g class="mascot-float">
-          <path d="M120 224 C68 224 46 186 46 148 C46 100 78 66 120 66 C162 66 194 100 194 148 C194 186 172 224 120 224 Z" fill="#5F5E5A"/>
-          <path d="M60 150 L44 88 L100 118 Z" fill="#403F3B"/>
-          <path d="M180 150 L196 88 L140 118 Z" fill="#403F3B"/>
-          <rect x="78" y="128" width="42" height="24" rx="9" fill="#0A0A0A"/>
-          <rect x="120" y="128" width="42" height="24" rx="9" fill="#0A0A0A"/>
-          <rect x="120" y="136" width="6" height="6" fill="#0A0A0A"/>
-          <g clip-path="url(#lensClip)">
-            <rect class="mascot-glint" x="70" y="120" width="16" height="40" fill="url(#glintGrad)" transform="rotate(20 90 140)"/>
-          </g>
-          <path d="M96 168 Q120 180 144 168" stroke="#26251F" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <g transform="translate(120,92)">
-            <path d="M -46 5 Q -46 -28 0 -28 Q 46 -28 46 5 L 46 11 L -46 11 Z" fill="#221C4E"/>
-            <ellipse cx="0" cy="5" rx="46" ry="8" fill="#14102E"/>
-          </g>
-          <line class="reveal-slash" x1="66" y1="58" x2="176" y2="128" stroke="#F2845C" stroke-width="11" stroke-linecap="round"/>
-        </g>
-      </svg>
+      <img class="mascot-float" src="/cat.webp" alt="The $NOCAP cat: a grey cat in sunglasses lifting its purple cap" width="640" height="640" fetchpriority="high">
     </div>
     <div>
       <h1><span class="wordmark-inline">$NOCAP</span> will not make you rich.</h1>
@@ -745,18 +690,7 @@
   <div class="wrap footer-row">
     <div>
       <div class="footer-brand">
-        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="footerIconGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#EC4899"/>
-              <stop offset="100%" stop-color="#3B82F6"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="60" height="60" rx="16" fill="url(#footerIconGrad)"/>
-          <path d="M14 38 C14 22 21 15 30 15 C39 15 46 22 46 38 C46 44 41 47 30 47 C19 47 14 44 14 38 Z" fill="#ffffff"/>
-          <circle cx="24" cy="30" r="3" fill="#3B2E63"/>
-          <circle cx="36" cy="30" r="3" fill="#3B2E63"/>
-        </svg>
+        <img src="/cat-small.webp" alt="" width="32" height="32" loading="lazy">
         <span class="wordmark">$NOCAP</span>
       </div>
       <p class="disclaimer" style="margin-top:14px;">A memecoin on BlockDAG (chain 1404). Not financial advice. Memecoins are speculative and can go to zero — only ever put in what you can afford to lose.</p>
